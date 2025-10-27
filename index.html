@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    * 
+    {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Times New Roman', Times, serif;
+    }
+    .curve 
+    {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: -1;
+    }
+    /* nav bar */
+    nav
+    {
+        display: flex;
+        justify-content: space-evenly;
+        position: relative;
+        align-items: center;
+    }
+    .nav-links ul
+    {
+        display: flex;
+        justify-content: center;
+        list-style-type: none;
+        gap: 100px;
+        padding-top: 15px;
+        text-decoration: none;
+    }
+    .nav-links ul li a 
+    {
+        text-decoration: none;
+        color: black;
+    }
+    .nav-links ul li a:hover 
+    {
+        color: aqua;
+    }
+    .logo 
+    {
+        padding-top: 5px;
+    }
+    .sign-up 
+    {
+        /* padding-left: 40px; */
+        border: 2px solid black;
+        padding: 5px;
+        margin-top: -5px;
+        border-radius: 5px;
+    }
+    /* main page */
+    .main-page
+    /* {  
+        background-image: url(images/featur-1.jpg);  
+    } */
+    .m-cont 
+    {
+        display: flex;
+        justify-content: space-evenly;
+    }
+    .main-head h3 
+    {
+        color: red;
+        font-size: 15px;
+        font-weight: bold;
+    }
+    .main-head h1 
+    {
+        font-size: 60px;
+    }
+    .main-head h2 
+    {
+        font-size: 50px;
+    }
+    .main-btn 
+    {
+        display: flex;
+        gap: 100px;
+    }
+    .find 
+    {
+        border: 2px solid;
+        width: fit-content;
+        padding: 7px;
+        border-radius: 5px;
+        background-color: orange;
+        color: white;
+        height: 40px;
+    }
+    .play 
+    {
+        background-color: aquamarine;
+        border: 2px transparent;
+        width: fit-content;
+        padding: 5px;
+        height: 35px;
+        border-radius: 5px;
+        margin-top: 2px;
+    }
+    .fa-solid.fa-circle-play.main-btn i 
+    {
+        font-size: 15px;
+    }
+    .main-img1 
+    {
+        position: relative;
+        z-index: -1;
+    }
+    .main-img2 
+    {
+        position: absolute;
+        margin-top: -750px;
+        margin-left: 150px;
+    }
+    .main-img3 
+    {
+        position: absolute;
+        margin-top: -650px;
+        margin-left: 670px;
+    }
+    .cat-head 
+    {
+        text-align: center;
+    }
+    .c1 
+    {
+        display: flex;
+        justify-content: space-evenly;
+    }
+    .group
+    {
+        width: 200px;
+        height: 200px;
+        text-align: center;
+        border: 2px transparent;
+        border-radius: 20px;
+    }
+    .group p 
+    {
+        font-size: small;
+    }
+
+    .group p b 
+    {
+        font-size: medium;
+    }
+    .group img 
+    {
+        align-self: center;
+        margin-top: 5px;
+    }
+    .group:hover
+    {
+        transition: 0.1s;
+        transform: scale(1.1);
+        background-color: aquamarine;
+    }
+    .card-header
+    {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 20px;
+        padding-left: 20px;
+    }
+    .card-body
+    {
+        padding-left: 20px;
+    }
+    .f1 
+    {
+        display: flex;
+        justify-content: space-evenly;
+    }
+    .destination-head
+    {
+        text-align: center;
+    }
+    .cont-step 
+    {
+        display: flex;
+        justify-content: space-evenly;
+        gap: 150px;
+    }
+    .s-head 
+    {
+        padding-left: 190px;
+    }
+    .steps 
+    {
+        display: flex;
+        gap: 10px;
+    }
+    .steps h6
+    {
+        color: grey;
+    }
+    /* content information */
+    .content 
+    {
+        padding-left: 20px;
+        border: 2px solid transparent;
+        background-color: azure;
+        border-radius: 20px;
+        width: 370px;
+        margin-top: -100px;
+    }
+    .content-info 
+    {
+        padding-left: 20px;
+    }
+
+    .content-info p 
+    {
+        color: gray;
+    }
+    .content-info i 
+    {
+        color: gray;
+    }
+    .content-foot
+    {
+        display: flex;
+        justify-content: space-between;
+        color: gray;
+    }
+    .content-foot i 
+    {
+        padding-top: 10px;
+    }
+    /* testmonials */
+    .testimonials 
+    {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 200px;
+        margin-top: 50px;
+    }
+    .review 
+    {
+        position: relative;
+        z-index: -1;
+    }
+    .review img 
+    {
+        border-radius: 30px;
+        position: absolute;
+        margin-top: -30px;
+        margin-left: -20px;
+        z-index: 2;
+        width: 50px;
+    }
+   /* company section*/
+    .company 
+    {
+        display: flex;
+        gap: 150px;
+        justify-content: center;
+        align-items: center;
+    }
+    /* serach telegram */
+    .subscribe 
+    {
+        justify-content: center;
+        text-align: center;
+        border: 2px solid black;
+        padding: 70px;
+        border-radius: 50px 0px 0px 0px;
+        background-color: lavender;
+        margin-left: 100px;
+        width: 1100px;
+        position: relative;
+        z-index: -1;
+    }
+    .sub-head 
+    {
+        padding-bottom: 50px;
+        word-spacing: 10px;
+        font-style: 20px;
+    }
+    .sub-search input 
+    {
+        height: 50px;
+        width: 350px;
+        border-radius: 10px;
+        border: none;
+        padding-left: 50px;
+        position: relative;
+    }
+    .sub-search i 
+    {
+        z-index: 2;
+        position: absolute;
+        padding-top: 20px;
+        padding-left: 10px;
+    }
+    .sub-search button
+    {
+        padding: 13px 25px;
+        border-radius: 10px;
+        margin-left: 10px;
+        background-color: orangered;
+        color: white;
+    }
+    .telegram 
+    {
+        position: absolute;
+        z-index: 2;
+        padding-left: 1000px;
+        margin-top: -100px;
+    }
+    /* footer */
+    .footer 
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 100px;
+    }
+    .footer-head h3 
+    {
+        font-weight: bold;
+    }
+    .footer h5 
+    {
+        font-weight: bold;
+    }
+    .foot-head p 
+    {
+        width: 300px;
+        overflow-wrap: break-word;
+    }
+    .footer ul 
+    {
+        list-style-type: none;
+    }
+    .foot-icons i 
+    {
+        font-size: 25px;
+    }
+    .foot-icons p 
+    {
+        font-size: 25px;
+    }
+    .foot-icons img
+    {
+        margin-left: 2px;
+        margin-top: 2px;
+        gap: 20px;
+    }
+    .dropdown select 
+    {
+        border: none;
+        background-color: transparent;
+    }
+    .q1 
+    {
+        background-color: aquamarine;
+        padding: 20px;
+    }
+    /* media query section */
+    @media screen and (max-width:600px) 
+    {
+        nav {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .nav-links ul {
+            flex-direction: column;
+            gap: 20px;
+            padding: 0;
+        }
+
+        .sign-up {
+            margin: auto;
+        }
+
+        .m-count {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .main-head h1 {
+            font-size: 30px;
+        }
+
+        .main-head h2 {
+            font-size: 24px;
+        }
+
+        .main-btn {
+            flex-direction: column;
+            justify-self: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .main-img1 img {
+            max-width: 100%;
+            height: auto;
+            margin-left: -120px;
+        }
+
+        .main-img2,
+        .main-img3 {
+            display: none;
+        }
+
+        .c1 {
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .f1 {
+            flex-direction: column;
+            align-items: center;
+            gap: 10p;
+        }
+
+        .count-step {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .steps {
+            margin-left: 15px;
+        }
+
+        .s-head {
+            text-align: center;
+            margin-left: -170px;
+        }
+
+        .testimonials {
+            flex-direction: column;
+            align-self: center;
+            gap: 80px;
+        }
+
+        .company {
+            flex-direction: column;
+            gap: 20px;
+            align-self: center;
+        }
+
+        .alitalia {
+            margin-top: 50px;
+        }
+
+        .qantas {
+            margin-top: 20px;
+        }
+
+        .subscribe {
+            width: 400px;
+            justify-self: center;
+        }
+
+        .subscribe button {
+            margin-top: 40px;
+        }
+
+        .footer {
+            flex-direction: column;
+            justify-self: center;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .foot-icons {
+            margin-left: 30px;
+        }
+
+        .telegram {
+            display: none;
+        }
+    }
+</style>
+<body>
+    <!-- navbar -->
+    <div class="curve">
+        <img src="images/Figma/Decore (1).png" alt="">
+    </div>
+    <nav>
+        <div class="logo">
+            <img src="images/Figma/Logo.png" alt="">
+        </div>
+        <div class="nav-links">
+            <ul>
+                <li><a href="">DESTINATIONS</a></li>
+                <li><a href="">HOTELS</a></li>
+                <li><a href="">BOOKINGS</a></li>
+                <li><a href="">FLIGHTS</a></li>
+                <li><a href="">LOGIN</a></li>
+                <li class="sign-up"><a href="">SIGN UP</a></li>
+            </ul>
+        </div>
+        <div class="dropdown">
+            <select name="country" id="country">
+                <option value="india">INDIA</option>
+                <option value="usa">USA</option>
+                <option value="uk">UK</option>
+                <option value="australia">AUSTRALIA</option>
+                <option value="canada">CANADA</option>
+            </select>
+        </div>
+    </nav>
+    <br>
+    <br>
+    <!-- main page -->
+    <section class="main-page">
+        <div class="m-cont">
+            <div class="main-head">
+                <h3>BEST DESTINATION AROUND THE WORLD</h3>
+                <h1>TRAVEL,ENJOY</h1>
+                <h2>And Live a New</h2>
+                <h2>Full Life</h2>
+                <br>
+                <br>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+                <p>Lorem ipsum dolor sit amet.</p>
+                <br>
+                <br>
+                <div class="main-btn">
+                    <div class="find">
+                        <p>Find More</p>
+                    </div>
+                    <div class="play">
+                        <p><i class="fa-solid fa-circle-play"></i>Play Demo</p>
+                    </div>
+                </div>
+            </div>
+            <section>
+                <div>
+                    <div class="main-img1">
+                        <img src="images/Figma/travel-1.png" alt="">
+                        <div class="main-img2">
+                            <img src="images/Figma/Group.png" alt="">
+                        </div>
+                        <div class="main-img3">
+                            <img src="images/Figma/Group.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+    <!-- catogary -->
+    <section>
+
+        <div class="cat-head">
+            <h4>CATEGORY</h4>
+            <h2>We Offer Best Services</h2>
+        </div>
+        <br>
+        <br>
+        <div class="c1">
+
+            <div class="card group">
+                <img src="images/Figma/Group 48.png" alt="" width="80px">
+                <br>
+                <p><b>Calculated Weather</b></p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos facilis, pariatur</p>
+            </div>
+
+            <div class="card group">
+                <img src="images/Figma/Group 51.png" alt="" width="80px" style="position: relative;z-index: -1;">
+                <!-- <img src="images/Figma/plane.png" alt="" width="110px" style="position: relative;z-index: -1;"> -->
+                <br>
+                <p><b>Calculated Weather</b></p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos facilis, pariatur</p>
+            </div>
+
+            <div class="card group">
+                <img src="images/Figma/Group 50.png" alt="" width="70px">
+                <br>
+                <p><b>Calculated Weather</b></p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos facilis, pariatur</p>
+            </div>
+
+            <div class="card group">
+                <img src="images/Figma/Group 49.png" alt="" width="80px">
+                <br>
+                <p><b>Calculated Weather</b></p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos facilis, pariatur</p>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+
+    <section class="destination">
+        <div class="destination-head">
+            <h4>Top Selling</h4>
+            <h2>Top Destination</h2>
+        </div>
+        <br>
+        <div class="f1">
+            <div class="card" style="width: 300px;">
+                <img src="images/Figma/figma-2.png" style="border-radius: 5px;" width="330px">
+                <div class="card-header">
+                    <p>Rome,Italy</p>
+                    <spac>
+                        <p>$5.42k</p>
+                    </spac>
+                </div>
+                <div class="card-body">
+                    <p><i class="fa-solid fa-location-arrow"></i>10 days Trip</p>
+                </div>
+            </div>
+
+            <div class="card" style="width: 300px;">
+                <img src="images/Figma/figma-1.jpg" style="border-radius: 5px;" width="330px">
+                <div class="card-header">
+                    <p>Londan,UK</p>
+                    <p>$4.22k</p>
+                </div>
+                <div class="card-body">
+                    <p><i class="fa-solid fa-location-arrow"></i>12 days Trip</p>
+                </div>
+            </div>
+            <div class="card" style="width: 300px;">
+                <img src="images/Figma/figma-3.png" style="border-radius: 5px;width: 330px;height: 480px;">
+                <div class="card-header">
+                    <p>Londan,UK</p>
+                    <p>$6.22k</p>
+                </div>
+                <div class="card-body">
+                    <p><i class="fa-solid fa-location-arrow"></i>15 days Trip</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <!-- Easy steps to book -->
+    <section class="esp">
+        <div class="s-head">
+            <h5>Easy and Fast</h5>
+            <div class="b-head">
+                <h1>Book Your Next Trip</h1>
+                <h1>In 3 Easy Steps</h1>
+            </div>
+        </div>
+        <br>
+        <br>
+        <!-- steps -->
+        <div class="cont-step">
+            <div>
+                <div class="steps">
+                    <div>
+                        <img src="images/Figma/Group 7.png" alt="">
+                    </div>
+                    <div>
+                        <h6>Choose Destination</h6>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reprehenderit, sit.</p>
+                    </div>
+                </div>
+                <br>
+                <div class="steps">
+                    <div>
+                        <img src="images/Figma/Group 11.png" alt="">
+                    </div>
+                    <div>
+                        <h6>Make Payment</h6>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reprehenderit, sit.</p>
+                    </div>
+                </div>
+                <br>
+                <div class="steps">
+                    <div>
+                        <img src="images/Figma/Group 12.png" alt="">
+                    </div>
+                    <div>
+                        <h6>Reach Airport on Selected Date</h6>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reprehenderit, sit.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <img src="images/Figma/pic2.jpg" alt="">
+                <br>
+                <br>
+                <div class="content-info">
+                <h5>Trip To Greece</h5>
+                <p>14-junel by Robbin John</p>
+                <!-- <img src="images/Figma/Group 4 (2).png" alt=""> -->
+            <div>
+              <i class="fa-solid fa-leaf"></i>
+              <i class="fa-solid fa-bookmark"></i>
+              <i class="fa-solid fa-location-arrow"></i>
+              </div>
+              <br>
+              <div class="content-foot">
+                <p><i class="fa-solid fa-city"></i> 24 People Going</p>
+                <i class="fa-regular fa-heart"></i>
+              </div>
+              </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <!-- testimonials section-->
+    <section>
+        <div class="testimonials">
+            <div class="title">
+                <h2>TESTIMONIALS</h2>
+                <br>
+                <h1>What Pepole Say</h1>
+                <h1>Adout Us.</h1>
+                <img src="images/Figma/Group 61.png" alt="" style="padding-top: 30px;padding-left: 20px;">
+            </div>
+            <div class="review">
+                <img src="images/Figma/pic.png" alt="">
+                <div class="card" style="width:400px;z-index: -1;">
+                    <div class="card-header">
+                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Qui voluptate
+                            doloremque magni consectetur! Iure incidunt sequi consectetur hic inventore quod nam eos,
+                            deserunt magnam sunt! Fuga placeat blanditiis numquam totam.</p>
+                    </div>
+                    <div class="card-body">
+                        <br>
+                        <strong>Mike Taylor</strong>
+                        <p>New York, America</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <!-- companey's -->
+    <section>
+        <div class="company">
+            <div class="axon">
+                <img src="images/Figma/axon.png" alt="" width="100px">
+            </div>
+            <div class="jetstar">
+                <img src="images/Figma/jetstar.png" alt="" width="150px">
+            </div>
+            <div class="expedia">
+                <img src="images/Figma/expedia.png" alt="" width="120px">
+            </div>
+            <div class="qantas">
+                <img src="images/Figma/qantas.png" alt="" width="120px">
+            </div>
+            <div class="alitalia">
+                <img src="images/Figma/alitalia.png" alt="" width="100px">
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <!-- subscribe -->
+    <section>
+        <div class="subscribe">
+            <div class="telegram">
+                <img src="images/Figma/Group 77.png" alt="">
+            </div>
+            <div class="sub-head">
+                <h2>subscribe to get information,latest news and other</h2>
+                <h2>Intesting offers about Jadoo</h2>
+            </div>
+            <div class="sub-search">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="text" placeholder="your email">
+                <button type="button">subscribe</button>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <!-- footer -->
+    <section>
+        <div class="footer">
+            <div class="foot-head" style="text-wrap: 100px;">
+                <img src="images/Figma/Jadoo..png" alt="">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur eius</p>
+            </div>
+            <div class="foot-company">
+                <h5 style="padding-left: 2px;font-size: larger;">Company</h5>
+                <ul>
+                    <li>About</li>
+                    <li>Careers</li>
+                    <li>Mobile</li>
+                </ul>
+            </div>
+
+            <div class="foot-contact">
+                <h5 style="padding-left: 2px;font-size: larger;">Contact</h5>
+                <ul>
+                    <li>Help/FAQ</li>
+                    <li>Press</li>
+                    <li>Affilates</li>
+                </ul>
+            </div>
+
+            <div class="foot-more">
+                <h5 style="padding-left: 2px;font-size: larger;">More</h5>
+                <ul>
+                    <li>Airlinefees</li>
+                    <li>Airline</li>
+                    <li>Low tare tips</li>
+                </ul>
+            </div>
+            <div class="foot-icons">
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-square-instagram"></i>
+                <i class="fa-brands fa-square-x-twitter"></i>
+                <br>
+                <p>Discover our app</p>
+                <img src="images/Figma/Google Play.png" alt="" width="100px">
+                <img src="images/Figma/Play Store.png" alt="" width="100px">
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <!-- copy rights -->
+    <div style="text-align: center;">
+        <p class="q1">All Rights Reverse@jadoo</p>
+    </div>
+</body>
+</html>
