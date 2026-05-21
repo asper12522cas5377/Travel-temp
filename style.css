@@ -360,152 +360,474 @@
         background-color: aquamarine;
         padding: 20px;
     }
-    /* media query section */
-    @media screen and (max-width:600px) 
+
+
+
+
+     /* main page */
+    .main-page
+    /* {  
+        background-image: url(images/featur-1.jpg);  
+    } */
+    .main-page
     {
-        nav {
-            flex-direction: column;
-            text-align: center;
-        }
+        overflow: hidden;
+    }
+    /* {  
+        background-image: url(images/featur-1.jpg);  
+    } */
+    .q1 
+    {
+        background-color: aquamarine;
+        padding: 20px;
+    }
+    .q1 
+    {
+        background-color: aquamarine;
+        padding: 20px;
+    }
 
-        .nav-links ul {
-            flex-direction: column;
-            gap: 20px;
-            padding: 0;
-        }
+    /* responsive design */
+    img
+    {
+        max-width: 100%;
+        height: auto;
+    }
+    body
+    {
+        overflow-x: hidden;
+    }
+    section
+    {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    nav
+    {
+        padding: 10px 20px;
+        gap: 25px;
+    }
+    .curve img
+    {
+        max-width: 55vw;
+    }
+    .main-head
+    {
+        max-width: 520px;
+    }
+    .content img
+    {
+        border-radius: 16px;
+    }
 
-        .sign-up {
-            margin: auto;
-        }
-
-        .m-count {
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .main-head h1 {
-            font-size: 30px;
-        }
-
-        .main-head h2 {
-            font-size: 24px;
-        }
-
-        .main-btn {
-            flex-direction: column;
-            justify-self: center;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 50px;
-            margin-left: -50px;
-        }
-
-        .main-img1 img {
-            max-width: 100%;
-            height: auto;
-            margin-left: -10px;
-        }
-
-        .main-img2,
-        .main-img3 {
-            display: none;
-        }
-
-        .c1 {
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .f1 {
-            flex-direction: column;
-            align-items: center;
-            gap: 10p;
-        }
-
-        .count-step {
-            flex-direction: column;
-            align-items: center;
-        }
-        .content{
-            background-color: none;
-            margin-top: 100px;
-            margin-left: -80px;
-        }
-        .content img
+    @media (max-width: 1200px)
+    {
+        .nav-links ul
         {
-            width: 120px;
-            height: 80px;
+            gap: 45px;
         }
-
-        .steps {
-            margin-left: 15px;
-        }
-
-        .s-head {
-            text-align: center;
-            margin-left: -170px;
-        }
-
-        .testimonials {
-            flex-direction: column;
-            align-self: center;
-            gap: 80px;
-        }
-        .review 
+        .m-cont
         {
-            margin-left: 60px;
+            align-items: center;
+            gap: 30px;
+            padding: 20px 0;
         }
-        .review p
+        .main-head h1
+        {
+            font-size: 52px;
+        }
+        .main-head h2
+        {
+            font-size: 42px;
+        }
+        .main-img2
+        {
+            margin-top: -620px;
+            margin-left: 90px;
+        }
+        .main-img3
+        {
+            margin-top: -560px;
+            margin-left: 510px;
+        }
+        .cont-step
+        {
+            gap: 70px;
+        }
+        .s-head
+        {
+            padding-left: 80px;
+        }
+        .testimonials
+        {
+            gap: 90px;
+        }
+        .company
+        {
+            gap: 70px;
+            flex-wrap: wrap;
+        }
+        .subscribe
+        {
+            width: calc(100% - 80px);
+            margin-left: 40px;
+        }
+        .telegram
+        {
+            right: -20px;
+            padding-left: 0;
+        }
+        .footer
+        {
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+    }
+
+    @media (max-width: 992px)
+    {
+        nav
         {
             flex-wrap: wrap;
-            font-size: 14.7px;
-            margin-left: -30px;
+            justify-content: space-between;
         }
-
-        .company {
+        .nav-links
+        {
+            order: 3;
+            width: 100%;
+        }
+        .nav-links ul
+        {
+            flex-wrap: wrap;
+            gap: 18px 35px;
+            padding-top: 10px;
+        }
+        .sign-up
+        {
+            margin-top: 0;
+        }
+        .m-cont
+        {
             flex-direction: column;
-            gap: 20px;
-            align-self: center;
+            text-align: center;
         }
-
-        .alitalia {
-            margin-top: 50px;
+        .main-head
+        {
+            max-width: 720px;
         }
-
-        .qantas {
-            margin-top: 20px;
+        .main-btn
+        {
+            justify-content: center;
+            gap: 35px;
         }
+        .main-img1
+        {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .main-img2,
+        .main-img3
+        {
+            display: none;
+        }
+        .c1,
+        .f1
+        {
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .card.group
+        {
+            width: 45%;
+            min-height: 210px;
+        }
+        .f1 .card
+        {
+            width: 300px !important;
+        }
+        .f1 .card img
+        {
+            width: 100% !important;
+            height: 360px !important;
+            object-fit: cover;
+        }
+        .s-head
+        {
+            padding-left: 0;
+            text-align: center;
+        }
+        .cont-step
+        {
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+        .steps
+        {
+            max-width: 650px;
+        }
+        .content
+        {
+            width: min(100%, 370px);
+            margin-top: 0;
+            padding: 16px;
+        }
+        .content-info
+        {
+            padding-left: 0;
+        }
+        .testimonials
+        {
+            flex-direction: column;
+            gap: 50px;
+            text-align: center;
+        }
+        .review .card
+        {
+            width: min(100%, 420px) !important;
+            text-align: left;
+        }
+        .subscribe
+        {
+            width: auto;
+            margin-left: 20px;
+            margin-right: 20px;
+            padding: 55px 30px;
+        }
+        .sub-head
+        {
+            word-spacing: normal;
+        }
+        .footer
+        {
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 0 30px;
+        }
+    }
 
-        .subscribe {
-            width: 400px;
-            margin-left: 30px;
-            justify-self: center;
+    @media (max-width: 768px)
+    {
+        section
+        {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        nav
+        {
+            justify-content: center;
+            text-align: center;
+        }
+        .nav-links ul
+        {
+            gap: 14px 20px;
+            font-size: 14px;
+        }
+        .dropdown
+        {
+            width: 100%;
+        }
+        .main-head h1
+        {
+            font-size: 42px;
+        }
+        .main-head h2
+        {
+            font-size: 34px;
+        }
+        .main-head p
+        {
+            line-height: 1.5;
+        }
+        .main-btn
+        {
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .cat-head h2,
+        .destination-head h2,
+        .b-head h1,
+        .title h1
+        {
+            font-size: 28px;
+        }
+        .card.group
+        {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            min-height: 190px;
+            padding: 18px;
+        }
+        .f1 .card
+        {
+            width: min(100%, 330px) !important;
+        }
+        .steps
+        {
+            align-items: flex-start;
+            text-align: left;
+        }
+        .company
+        {
+            gap: 30px 45px;
+        }
+        .subscribe
+        {
+            border-radius: 35px 0 0 0;
+            padding: 45px 20px;
+        }
+        .telegram
+        {
+            width: 55px;
+            right: -8px;
+            margin-top: -80px;
         }
         .sub-search
         {
-            margin-left: -30px;
-        }
-
-        .subscribe button {
-            margin-top: 40px;
-            margin-left: 20px;
-        }
-
-        .footer {
+            display: flex;
             flex-direction: column;
-            justify-self: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .sub-search i
+        {
+            margin-left: -300px;
+            padding-top: 17px;
+            padding-left: 0;
+        }
+        .sub-search input
+        {
+            width: min(100%, 350px);
+        }
+        .sub-search button
+        {
+            margin-left: 0;
+            width: min(100%, 180px);
+        }
+        .footer
+        {
+            gap: 30px;
+        }
+        .foot-head,
+        .foot-icons
+        {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px)
+    {
+        nav
+        {
+            padding: 8px 12px;
+        }
+        .logo img
+        {
+            width: 95px;
+        }
+        .nav-links ul
+        {
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .sign-up
+        {
+            width: fit-content;
+        }
+        .main-head h3
+        {
+            font-size: 13px;
+        }
+        .main-head h1
+        {
+            font-size: 32px;
+        }
+        .main-head h2
+        {
+            font-size: 27px;
+        }
+        .find,
+        .play
+        {
+            width: 150px;
+            text-align: center;
+        }
+        .main-img1
+        {
+            max-width: 340px;
+        }
+        .cat-head h2,
+        .destination-head h2,
+        .b-head h1,
+        .title h1
+        {
+            font-size: 24px;
+        }
+        .f1 .card img
+        {
+            height: 300px !important;
+        }
+        .card-header,
+        .card-body
+        {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        .steps
+        {
+            flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 20px;
         }
-
-        .foot-icons {
-            margin-left: 30px;
+        .content
+        {
+            border-radius: 14px;
         }
-
-        .telegram {
-            display: none;
+        .content-foot
+        {
+            gap: 10px;
+        }
+        .review img
+        {
+            margin-left: -8px;
+        }
+        .review .card
+        {
+            width: 100% !important;
+        }
+        .company img
+        {
+            max-width: 110px;
+        }
+        .subscribe
+        {
+            margin-left: 10px;
+            margin-right: 10px;
+            padding: 40px 14px;
+        }
+        .sub-head h2
+        {
+            font-size: 20px;
+            line-height: 1.35;
+        }
+        .sub-search i
+        {
+            margin-left: -82%;
+        }
+        .footer
+        {
+            padding: 0 16px;
+            text-align: center;
+            justify-content: center;
+        }
+        .foot-head p
+        {
+            width: auto;
+        }
+        .foot-icons p
+        {
+            font-size: 20px;
         }
     }
